@@ -1,4 +1,5 @@
-from minibtc.crypto import hash_data, hash256
+from minibtc.crypto import hash_data, hash256, gen_private_key, derive_public_key
+import pytest
 
 def test1_determinism():
     assert hash_data(b"Hello") == hash_data(b"Hello")
@@ -21,3 +22,29 @@ def test6_hash256_determinism():
 def test7_hash256_typelen():
     res = hash256(b"Hi")
     assert isinstance(res, bytes) and len(res) == 32
+
+def test8_private_len():
+    k = gen_private_key()
+    assert isinstance(k, bytes)
+    assert len(k) == 32
+
+def test9_public_chk():
+    private = gen_private_key()
+    public = derive_public_key(private)
+    assert type(public) == bytes
+    assert len(public) == 33
+    assert public[0] in (0x02, 0x03)
+
+def test10_determinism_public():
+    k = gen_private_key()
+    pk1 = derive_public_key(k)
+    pk2 = derive_public_key(k)
+    assert pk1 == pk2
+
+def test11_invalid_private_key():
+    with pytest.raises(ValueError):
+        derive_public_key(b"\x00" * 32)
+    with pytest.raises(ValueError):
+        derive_public_key(b"\xff" * 32)
+    with pytest.raises(ValueError):
+        derive_public_key(b"invalid")

@@ -28,3 +28,15 @@ the first operation, not its hexadecimal representation.
 
 These experiments demonstrate hash properties and are
 separate from the core MiniBTC implementation.
+
+## Public and Private Keys
+
+MiniBTC uses coincurve (libsecp256k1 bindings) for
+elliptic curve cryptography.
+
+- Private keys: securely generated 32-byte scalars.
+- Public keys: 33-byte compressed secp256k1 points.
+- Public key derivation is deterministic.
+- Invalid private key lengths and scalar values are rejected.
+
+MiniBTC uses Python 3.13 for compatibility with coincurve.
