@@ -40,3 +40,14 @@ elliptic curve cryptography.
 - Invalid private key lengths and scalar values are rejected.
 
 MiniBTC uses Python 3.13 for compatibility with coincurve.
+
+## Digital Signatures
+
+MiniBTC uses ECDSA over the secp256k1 curve through coincurve.
+
+- Messages are hashed using double SHA-256 before signing.
+- Signatures are DER-encoded.
+- Secure deterministic nonce generation is handled by coincurve.
+- Verification uses the message, public key and signature.
+- Additional hashing is disabled using hasher=None.
+- Malformed signatures and invalid public keys return False.

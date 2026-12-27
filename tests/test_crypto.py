@@ -1,4 +1,4 @@
-from minibtc.crypto import hash_data, hash256, gen_private_key, derive_public_key
+from minibtc.crypto import hash_data, hash256, gen_private_key, derive_public_key, verify_signature, sign_message
 import pytest
 
 def test1_determinism():
@@ -48,3 +48,37 @@ def test11_invalid_private_key():
         derive_public_key(b"\xff" * 32)
     with pytest.raises(ValueError):
         derive_public_key(b"invalid")
+
+def test12_valid_signature():
+    private = gen_private_key()
+    public = derive_public_key(private)
+    message = b"Hello"
+    signature = sign_message(private, message)
+    assert verify_signature(public, message, signature)
+
+def test13_mod_mesg():
+    private = gen_private_key()
+    public = derive_public_key(private)
+    msg = b"Hello"
+    mod_msg = b"Hi"
+    sign = sign_message(private, msg)
+    assert verify_signature(public, mod_msg, sign) == False
+
+def test14_wrong_prv():
+    p1 = gen_private_key()
+    p2 = gen_private_key()
+    pub2 = derive_public_key(p2)
+    msg = b"Hellnaw"
+    sign = sign_message(p1, msg)
+    assert verify_signature(pub2, msg, sign) == False
+
+def test15_malformed_signature():
+    private = gen_private_key()
+    public = derive_public_key(private)
+    assert not verify_signature(public, b"Hello", b"invalid")
+
+def test16_invalid_pubkey():
+    private = gen_private_key()
+    msg = b"Hello"
+    sign = sign_message(private, msg)
+    assert not verify_signature(b"\x00" * 33, msg, sign)
