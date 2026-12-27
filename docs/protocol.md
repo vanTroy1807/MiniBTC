@@ -51,3 +51,16 @@ MiniBTC uses ECDSA over the secp256k1 curve through coincurve.
 - Verification uses the message, public key and signature.
 - Additional hashing is disabled using hasher=None.
 - Malformed signatures and invalid public keys return False.
+
+## Elliptic Curve Experiment
+
+An educational implementation of the elliptic curve
+y² = x³ + 7 (mod 17) is provided in experiments/ecc.py.
+
+It implements point validation, point addition, point
+doubling and scalar multiplication using double-and-add
+in O(log d) point operations.
+
+This implementation is strictly educational and is not
+used for cryptographic operations in the core protocol.
+MiniBTC continues to use coincurve and secp256k1.
