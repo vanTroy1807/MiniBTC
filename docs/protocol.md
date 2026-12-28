@@ -77,3 +77,45 @@ Duplicate-last padding makes the root ambiguous with respect to item
 count. For example, `[A, B, C]` and `[A, B, C, C]` produce the same
 root. Future block validation must check the transaction list against
 the block's validation rules in addition to comparing its Merkle root.
+
+
+## Block Architecture and Serialization
+
+MiniBTC uses an immutable BlockHeader and Block representation.
+Block contents are stored as an ordered tuple of byte strings.
+
+### Header Format
+
+| Field       | Size     |
+|-------------|----------|
+| Version     | 4 bytes  |
+| Prev Hash   | 32 bytes |
+| Merkle Root | 32 bytes |
+| Timestamp   | 4 bytes  |
+| Bits        | 4 bytes  |
+| Nonce       | 4 bytes  |
+| Tx Count    | 4 bytes  |
+
+Total serialized header size: 84 bytes.
+
+- All integers are unsigned 32-bit, little-endian values.
+- Hash fields contain raw 32-byte digests without byte reversal.
+- Block hashes are calculated using double SHA-256 of the
+  serialized header.
+- Hashes are computed on demand rather than cached.
+- Blocks must contain at least one transaction.
+- Body verification independently checks the transaction count
+  and recomputes the Merkle root.
+- Bits is reserved for compact difficulty encoding.
+
+### Differences from Bitcoin
+
+MiniBTC extends Bitcoin's 80-byte header with a 4-byte
+transaction count to address duplicate-last Merkle tree
+ambiguity.
+
+MiniBTC also uses an unsigned version field and retains its
+existing raw hash representation.
+
+Real transaction validation, proof-of-work validation and
+blockchain linking are not implemented at this stage.
