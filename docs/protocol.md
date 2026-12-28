@@ -64,3 +64,16 @@ in O(log d) point operations.
 This implementation is strictly educational and is not
 used for cryptographic operations in the core protocol.
 MiniBTC continues to use coincurve and secp256k1.
+
+## Merkle trees
+
+MiniBTC hashes each raw item with `hash256`. Each parent hashes the
+concatenation of two raw 32-byte child digests. At any level with an
+odd number of nodes, the last digest is duplicated before pairing.
+Proofs list sibling digests and their left/right positions from leaf
+to root.
+
+Duplicate-last padding makes the root ambiguous with respect to item
+count. For example, `[A, B, C]` and `[A, B, C, C]` produce the same
+root. Future block validation must check the transaction list against
+the block's validation rules in addition to comparing its Merkle root.
