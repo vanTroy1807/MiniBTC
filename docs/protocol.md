@@ -119,3 +119,39 @@ existing raw hash representation.
 
 Real transaction validation, proof-of-work validation and
 blockchain linking are not implemented at this stage.
+
+## Blockchain Structure and Validation
+
+MiniBTC maintains an ordered chain of immutable blocks.
+
+### Genesis Block
+
+The genesis block uses fixed parameters:
+
+- Version: 1
+- Previous hash: 32 zero bytes
+- Timestamp: 0
+- Bits: 0
+- Nonce: 0
+- Transactions: (b"MiniBTC genesis",)
+
+Its deterministic construction ensures that independent
+blockchain instances share the same initial block.
+
+### Chain Validation
+
+- Empty chains are rejected.
+- Genesis must match the expected genesis block.
+- Every block must pass structural validation.
+- Every non-genesis block must reference its predecessor's hash.
+- Invalid blocks are rejected without modifying the accepted chain.
+- Genesis has height zero.
+
+### Current Limitations
+
+Hash linking detects inconsistent historical modifications but
+does not prevent history from being rewritten with recomputed
+hashes.
+
+Proof-of-work, difficulty validation and consensus are not yet
+implemented.
