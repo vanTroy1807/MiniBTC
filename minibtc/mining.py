@@ -1,5 +1,5 @@
 from minibtc.block import Block, BlockHeader, hash_block
-from minibtc.blockchain import validate_block_structure
+from minibtc.block import validate_block_structure
 from dataclasses import dataclass, replace
 from time import perf_counter
 NETWORK_BITS = 0x2000ffff

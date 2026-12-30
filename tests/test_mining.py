@@ -15,7 +15,7 @@ from minibtc.mining import (
 
 @pytest.fixture
 def candidate():
-    genesis = create_genesis_block()
+    genesis = create_block(1, bytes(32), 0, 0, 0, (b"MiniBTC genesis",))
     return create_block(
         1,
         hash_block(genesis.header),

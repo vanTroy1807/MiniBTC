@@ -206,3 +206,54 @@ Mining returns:
 - Blockchain-level proof-of-work enforcement is pending.
 - The original genesis block still uses placeholder bits
   and nonce values.
+
+## Integrated Blockchain Validation
+
+MiniBTC enforces structural integrity, fixed network difficulty,
+proof-of-work and previous-hash linkage for every accepted block.
+
+### Genesis Block
+
+- Version: 1
+- Previous hash: 32 zero bytes
+- Timestamp: 0
+- Bits: 0x2000ffff
+- Nonce: 364
+- Transactions: (b"MiniBTC genesis",)
+
+Genesis is constructed deterministically using a pre-mined nonce.
+
+Raw genesis hash:
+
+a106f79d29f46e0b99e3dc4ef7121bbed1fc6dfad9551f61d339fa52f6012100
+
+### Block Acceptance Rules
+
+Every accepted block must satisfy:
+
+1. Valid header fields and serialization.
+2. Non-empty transaction contents.
+3. Correct transaction count.
+4. Correct Merkle root.
+5. No duplicate transaction placeholders within the block.
+6. Required network difficulty.
+7. Valid proof-of-work.
+8. Correct previous-block hash for non-genesis blocks.
+
+Failed append operations leave the blockchain unchanged.
+
+### Duplicate Transaction Policy
+
+Identical byte-string transaction placeholders are rejected
+within a single block. Repetition across different blocks is
+permitted.
+
+This is an educational policy, not UTXO or double-spend validation.
+
+### Limitations
+
+- Difficulty remains fixed.
+- Transaction semantics and UTXOs are pending.
+- Networking and competing-chain selection are pending.
+- Alternative histories can remain valid if successfully re-mined.
+- The blockchain is intended exclusively for local experimentation.

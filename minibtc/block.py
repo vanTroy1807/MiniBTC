@@ -59,3 +59,17 @@ def verify_block_body(block: Block) -> bool:
     if len(tx) != block.header.tx_cnt:
         return False
     return merkle_root(list(tx)) == block.header.merkle_root
+
+# from blockchain.py, shifted for phase 2 last task
+def validate_block_structure(block: Block) -> bool:
+    if not isinstance(block, Block):
+        return False
+    if not isinstance(block.header, BlockHeader):
+        return False
+    try:
+        serialize_header(block.header)
+    except ValueError:
+        return False
+    if not verify_block_body(block):
+        return False
+    return len(set(block.tx)) == len(block.tx)
