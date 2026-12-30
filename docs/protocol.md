@@ -155,3 +155,54 @@ hashes.
 
 Proof-of-work, difficulty validation and consensus are not yet
 implemented.
+
+## Proof-of-Work and Mining
+
+MiniBTC uses double SHA-256 proof-of-work with a fixed
+educational network difficulty.
+
+### Network Parameters
+
+- Network bits: 0x2000ffff
+- Maximum target: 65535 << 232
+- Expected attempts per block: approximately 256
+- Nonce range: 0 to 2^32 - 1
+
+### Compact Target Encoding
+
+The 32-bit compact representation consists of an 8-bit
+exponent, a sign bit and a 23-bit coefficient.
+
+Negative, zero, overflowing and above-limit targets
+are rejected.
+
+### Proof-of-Work Verification
+
+Raw block hashes are interpreted as little-endian integers.
+
+A proof is valid when:
+
+    hash_integer <= target
+
+The header's bits field must exactly match NETWORK_BITS.
+
+### Mining
+
+Mining sequentially searches the permitted nonce range.
+Each attempt constructs a new immutable header while
+preserving the existing Merkle root and block contents.
+
+Mining returns:
+
+- Successfully mined block, or None upon exhaustion
+- Number of attempts
+- Elapsed time
+- Hash rate in hashes per second
+
+### Current Limitations
+
+- Network difficulty is fixed.
+- Dynamic difficulty adjustment is not implemented.
+- Blockchain-level proof-of-work enforcement is pending.
+- The original genesis block still uses placeholder bits
+  and nonce values.
